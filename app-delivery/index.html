@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Repartidor - Delivery</title>
+    
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet para OpenStreetMap -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Panel Lateral -->
+    <div class="sidebar">
+        <h1>RepartidorApp</h1>
+        
+        <div class="input-group">
+            <label for="pedidoIdInput">ID del Pedido a Entregar:</label>
+            <input type="text" id="pedidoIdInput" placeholder="Ej: 550e8400-e29b-41d4-a716-446655440000">
+            <button onclick="enlazarPedido()" style="margin-top: 0.5rem;">Enlazar Pedido</button>
+        </div>
+        
+        <div class="status-box">
+            <p id="statusText" style="margin: 0;">Esperando asignación de pedido...</p>
+        </div>
+
+        <hr style="border-color: var(--glass-border); width: 100%; margin: 0.5rem 0;">
+
+        <!-- Controles de Estado -->
+        <h3 style="font-size: 1rem; margin: 0;">Actualizar Estado del Pedido:</h3>
+        <button id="btnEnCurso" class="btn-secondary" onclick="cambiarEstado('En curso')" disabled>Cambiar a 'En Curso'</button>
+        <button id="btnEntregado" class="btn-success" onclick="cambiarEstado('Entregado')" disabled>Marcar como 'Entregado'</button>
+        
+        <hr style="border-color: var(--glass-border); width: 100%; margin: 0.5rem 0;">
+
+        <!-- Control de GPS -->
+        <h3 style="font-size: 1rem; margin: 0;">GPS (Loja, Ecuador):</h3>
+        <button id="btnSimulate" class="btn-secondary" onclick="toggleSimulation()" disabled>Iniciar Simulación de Movimiento</button>
+        <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.4;">
+            Al iniciar, la moto se moverá aleatoriamente por las calles de Loja y enviará la ubicación en vivo al cliente a través del WebSocket.
+        </p>
+
+    </div>
+
+    <!-- Mapa -->
+    <div class="map-container">
+        <div id="map"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

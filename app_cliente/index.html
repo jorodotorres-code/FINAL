@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Cliente - Delivery</title>
+    
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet para OpenStreetMap -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Socket.io -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <!-- Archivos Externos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Panel Lateral -->
+    <div class="sidebar">
+        <h1>DeliveryApp</h1>
+        
+        <button onclick="crearPedido()">Generar Pedido</button>
+        <button class="secondary" onclick="verFacturas()">Ver Facturas</button>
+        
+        <div id="statusCard" class="status-card">
+            <h3 style="margin-top: 0; color: var(--accent-color);">Pedido Activo</h3>
+            <p id="pedidoIdText" style="margin: 0; font-size: 0.9rem; word-break: break-all;"></p>
+        </div>
+
+        <div style="margin-top: 1rem;">
+            <h3 style="font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem;">Notificaciones en Vivo</h3>
+            <div id="notifications" class="notifications">
+                <div class="notification-item" style="border-left-color: var(--text-muted);">Esperando eventos...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mapa -->
+    <div class="map-container">
+        <div id="map"></div>
+    </div>
+
+    <!-- Modal Facturas -->
+    <div id="facturasModal" class="modal-overlay">
+        <div class="modal">
+            <h2 style="margin-top: 0;">Mis Facturas</h2>
+            <div id="facturasList"></div>
+            <button class="secondary" style="width: 100%; margin-top: 1rem;" onclick="cerrarModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Script Principal -->
+    <script src="script.js"></script>
+</body>
+</html>
